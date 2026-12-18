@@ -12,7 +12,6 @@
  const root=document.documentElement,params=new URLSearchParams(location.search);
  let selected=params.get('theme')||storage.getItem('zsTheme7')||'ivory';
  if(!Object.hasOwn(colors,selected))selected='ivory';
- const mark='<path fill="white" d="M10 11h44L43 22H10zM10 53l11-11h33v11zM10 39l14-14h16L26 39z"/><path fill="white" opacity=".6" d="M54 25 40 39H29l14-14z"/>';
  function apply(key){
   selected=key;
   const [name,base,accent,soft,ink,deep]=colors[key];
@@ -22,9 +21,6 @@
  }
  apply(selected);
  window.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('[data-brand-initials]').forEach(el=>{
-   el.innerHTML='<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 64 64">'+mark+'</svg>';
-  });
   // Keep SVG animation styles isolated while inheriting the page palette.
   const illustration=document.querySelector('#contact .intro img');
   if(illustration){
