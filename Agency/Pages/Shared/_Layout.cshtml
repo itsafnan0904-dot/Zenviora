@@ -1,0 +1,48 @@
+@{
+    var canonical = SiteUrls.Base(Context.Request) + Context.Request.Path;
+}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/image/Brand/zenviora-mark.png" asp-append-version="true">
+  <meta property="og:site_name" content="ZenvioraSolutions">
+  <script>if(location.pathname==='/' && location.hash==='#about') location.replace('/about')</script>
+  <title>@ViewData["Title"]</title>
+  <meta name="description" content="@ViewData["Description"]" />
+  <link rel="canonical" href="@canonical" />
+  <meta property="og:title" content="@ViewData["Title"]">
+  <meta property="og:description" content="@ViewData["Description"]">
+  <meta property="og:url" content="@canonical">
+  <meta property="og:type" content="@(ViewData["Article"] != null ? "article" : "website")">
+  <link rel="stylesheet" href="/Colors/Theme.css">
+  @await RenderSectionAsync("Metadata",required:false)
+  @await RenderSectionAsync("Styles",required:false)
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link rel="stylesheet" href="/css/Fonts.css">
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="/css/coffee.css">
+
+  <link rel="stylesheet" href="/css/Site.css">
+<link rel="stylesheet" href="/css/studio.css?v=cards4"><link rel="stylesheet" href="/css/journal.css"><link rel="stylesheet" href="/css/Footer.css">
+  @await RenderSectionAsync("ContactStyles",required:false)
+<link rel="stylesheet" href="/palettes.css?v=8">
+<link rel="stylesheet" href="/css/navigation.css" asp-append-version="true">
+<script src="/palettes.js" asp-append-version="true"></script>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-emeraldAction/20 selection:text-forest">
+
+
+@await Html.PartialAsync("_Header")
+<div id="content-start" tabindex="-1">
+    @RenderBody()
+</div>
+@await Html.PartialAsync("_Footer")
+<script src="/js/Site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required:false)
+</body>
+</html>

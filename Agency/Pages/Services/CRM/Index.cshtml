@@ -1,0 +1,67 @@
+@page "/crm"
+@{
+    ViewData["Title"] = "Custom CRM Development | ZenvioraSolutions";
+    ViewData["Description"] = "Explore custom CRM dashboards for sales, follow-ups, customer support and reporting. Plan a CRM for your team with ZenvioraSolutions.";
+}
+@section Styles {
+    <link rel="stylesheet" href="/css/web.css">
+}
+<main id="web" data-folder="CRM" class="crmPage">
+<section class="exhibit">
+<div class="overline">Interactive preview　 /　 Sample data</div>
+<h1>Custom <em>CRM</em></h1>
+<p>See who needs a call, which deals are close and what your team should do next. Open any dashboard to explore.</p>
+<div class="orbit" aria-label="CRM dashboard carousel"></div>
+<div class="guide" aria-hidden="true"><svg viewBox="0 0 140 110">
+<ellipse cx="65" cy="104" rx="43" ry="4" fill="#48271522"/>
+<path fill="#443128" d="M27 101Q28 61 54 60H70Q97 62 99 101Z"/>
+<rect x="52" y="46" width="20" height="24" rx="10" fill="#d28b57"/>
+<rect x="38" y="12" width="48" height="46" rx="21" fill="#f4b781"/>
+<path fill="#31211a" d="M39 40Q25 15 46 8Q74 -6 89 14Q88 27 52 21L44 40Z"/>
+<g fill="#382319"><circle cx="59" cy="34" r="2"/><circle cx="76" cy="34" r="2"/></g>
+<path d="M62 45Q68 51 74 44" stroke="#673924" stroke-width="2" fill="none"/>
+<g class="arm"><path d="M84 74Q107 88 114 45" stroke="#986239" stroke-width="17" fill="none" stroke-linecap="round"/>
+<path fill="#f4b781" d="M106 44L99 31Q100 25 108 32L110 12Q114 6 117 13L117 25Q135 26 122 46Z"/>
+<circle cx="114" cy="12" r="10" stroke="#aa7042" fill="none"/></g></svg></div>
+<div class="spinbar"><button data-step="-1" aria-label="Previous design">←</button><div id="caption" aria-live="polite"></div><button data-step="1" aria-label="Next design">→</button><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+</section>
+
+<section class="offer"><div><small>Tailored to your team</small><h2>Where do leads <em>get lost?</em></h2><a class="project" href="/contact?service=crm#inquiry">Plan my CRM ↗</a></div><div>
+
+<details open><summary>01　 Inquiries across different channels</summary><p>We can bring website forms, email and supported WhatsApp Business messages into one inbox. Match repeat inquiries to the same contact and assign a teammate.</p></details>
+
+<details><summary>02　 Quotes without a follow-up</summary><p>Set a reminder when a quote goes out. If the buyer hasn’t replied by the due date, the account owner sees a task with the quote attached.</p></details>
+
+<details><summary>03　 Weekly reports built by hand</summary><p>Compare leads by source, see how many became orders and filter the results by salesperson, territory or date.</p></details></div></section>
+<section id="deal-pipeline" class="offer story"><div><small>01　 /　 Sales pipeline</small><h2>See what’s holding <em>a deal up.</em></h2><p>When a quote stalls, your manager can see the last conversation, the amount at stake and who owns the next step.</p><p>We match the stages to your sales process, from a first inquiry to a signed contract or a recorded reason for losing the sale.</p><button class="look" data-look="1">Explore the pipeline　↗</button></div><div class="webScene"></div></section>
+
+<section class="offer story"><div><small>02　 /　 Daily planning</small><h2>Know who to <em>call today.</em></h2><p>A property agent can start the day with viewing appointments, buyer preferences and a list of people waiting for a callback.</p><p>We can connect calendars, schedule reminders and give managers a way to reassign overdue calls.</p><button class="look" data-look="2">See the planner　↗</button></div><div class="webScene"></div></section>
+
+<section class="offer story"><div><small>03　 /　 Customer support</small><h2>Keep the conversation <em>together.</em></h2><p>When a customer asks about a delayed order, the next agent can see the original message and what the last agent promised.</p><p>Route billing questions to finance, flag urgent requests and track how long customers wait for a reply.</p><button class="look" data-look="3">Open the inbox　↗</button></div><div class="webScene"></div></section>
+
+<section class="offer story"><div><small>04　 /　 Account management</small><h2>Remember every <em>renewal.</em></h2><p>Give your team a customer record with purchase history, contracts, contacts and the next renewal date.</p><p>We can import your spreadsheets, review duplicates with you and limit what each role can view or change.</p><button class="look" data-look="4">View customer records　↗</button></div><div class="webScene"></div></section>
+
+<section class="collection"><small>CRM GALLERY</small><h2>Choose your <em>dashboard.</em></h2><p class="hint">Select a sample dashboard to include it in your inquiry. We can combine views for different roles.</p>
+<div class="ribbon"></div><div class="ribbon reverse"></div>
+</section>
+
+
+<section class="offer"><div><small>From spreadsheets to CRM</small><h2>How we bring your team <em>on board.</em></h2></div><div>
+
+<details open><summary>01　 Map one real workflow</summary><p>Walk us through a typical inquiry. We identify the fields, handoffs and reports you need and agree on a first version, timeline and budget.</p></details>
+
+<details><summary>02　 Try a working prototype</summary><p>Have a salesperson add a lead, schedule a call and close a deal with sample data. We refine the screens before migrating your records.</p></details>
+
+<details><summary>03　 Connect tools and migrate data</summary><p>We check API access, map fields and test an import on a copy. We compare record counts, review permissions and agree on a backup plan before moving live data.</p></details>
+
+<details><summary>04　 Launch with a pilot team</summary><p>Start with a small group, verify notifications and reports, then train the rest of your team and agree on ongoing support.</p></details></div></section>
+
+<section class="offer ending"><div><small>Free consultation</small><h2>What slows your <em>team down?</em></h2></div><div><p>Tell us how many people handle customers, which tools you use and one task that takes too long. We’ll suggest a starting point for your CRM. No customer records needed.</p><a class="project" href="/contact?service=crm#inquiry">Discuss my CRM ↗</a></div></section>
+
+<dialog id="viewer"><div class="viewhead"><strong></strong><button id="exitView" aria-label="Close preview">×</button></div><div id="large"></div><div id="choices" aria-label="Choose a design"></div><p></p><div class="viewhead"><button data-step="-1" aria-label="Previous preview">←</button><button data-step="1" aria-label="Next preview">→</button><a class="project">Discuss this CRM ↗</a></div></dialog>
+</main>
+
+@section Scripts {
+    <script src="/js/crm.js"></script>
+    <script src="/js/web.js?v=10"></script>
+}

@@ -1,0 +1,108 @@
+Current theme colors and comparison instructions are in THEME-COLORS.txt.
+
+ZenvioraSolutions | ASP.NET Core 10 Razor Pages
+
+VISUAL STUDIO MEIN RUN KARNA
+1. Puri ZIP extract karein.
+2. Visual Studio 2026 (18.0+) mein ASP.NET and web development workload
+   aur .NET 10 SDK install hona chahiye.
+3. ZenvioraSolutions.sln open karein. Pehli baar NuGet restore ke liye internet
+   chahiye. Agar zaroorat ho to solution par right click > Restore NuGet Packages.
+4. Agency profile select karein aur Ctrl+F5 se website chalayein.
+   http://localhost:5080/
+5. HTML ya CSS edit karne ke baad Save karein. Agar change nazar na aaye
+   to Stop karke dobara run karein aur Ctrl+F5 se browser refresh karein.
+
+EDIT KAHAN KARNA HAI
+Agency folder ke andar sab paths diye gaye hain.
+Pages/Home/Index.cshtml                  Homepage
+Pages/About/Index.cshtml                 Company details
+Pages/Contact/Index.cshtml               Contact form
+Pages/Blog/Index.cshtml                  Blog list aur editor
+Pages/Blog/Article/Index.cshtml          Har blog post ka layout
+Pages/Shared/_Cards.cshtml               Article cards
+Pages/Shared/_Header.cshtml              Navigation
+Pages/Shared/_Footer.cshtml              Footer aur WhatsApp icon
+Pages/Shared/_Layout.cshtml              Shared HTML aur CSS loading
+Pages/Services/WebDevelopment/Index.cshtml
+Pages/Services/SoftwareDevelopment/Index.cshtml
+Pages/Services/CRM/Index.cshtml
+Pages/Services/SaaSDevelopment/Index.cshtml
+Pages/Services/AIAgents/Index.cshtml
+Pages/Services/BusinessAutomation/Index.cshtml
+Pages/Services/ECommerceDevelopment/Index.cshtml
+
+Example: CRM ki heading change karne ke liye Pages/Services/CRM/Index.cshtml
+mein <h1> search karein. Page ka URL sab se upar @page mein hai.
+Gallery labels Web Development ke liye wwwroot/js/web.js aur CRM ke liye
+wwwroot/js/crm.js mein hain. Baqi 5 pages ki list unki Index.cshtml mein
+window.servicePreview ke paas hai. Service list Services/SiteServices.cs
+mein hai. FAQs aur selected concepts Pages/Home/Index.cshtml mein hain.
+
+IMAGES
+wwwroot/image/ ke andar har page ka alag folder hai.
+Example: wwwroot/image/CRM/crm0.png pehli CRM image hai.
+Same name aur extension se replace karein. Agar third-party reference ki
+jagah apna screenshot lagayein to wwwroot/js/web.js mein hdSources aur
+credits bhi update karein. Shared folder mein license notices hain.
+About, Blog aur Article ke folders future images ke liye hain.
+Nayi image ke liye example markup
+<img src="/image/About/team.jpg" alt="Our team">
+Logos aur simple icons kuch jagah inline SVG hain. Photos, dashboards aur
+fonts local hain. External links ke liye internet chahiye.
+
+COLORS
+wwwroot/Colors/Theme.css mein palette edit karein. Example --caramel.
+THEME-COLORS.txt sirf reference hai. Page layout wwwroot/css/ mein hai.
+
+CONTACT DETAILS
+wwwroot/js/Site.js mein SITE_CONFIG dekhein. Profile URLs, phone aur email
+update karne par Pages/Shared/_Footer.cshtml ke fallback links bhi check karein.
+Email receive karne wala address appsettings.json mein Mail > Owner hai.
+
+BLOG AUR DATABASE
+Pehle run par App_Data folder khud banta hai. Owner key ke liye File
+Explorer mein Agency/App_Data/blog-owner-key.txt kholein. Blog > New Article
+mein publish karne ke liye is private key ko use karein.
+Data/articles.json se 3 initial articles import hote hain. Baad ke changes
+App_Data/articles.sqlite3 mein store honge. Contact messages alag database
+App_Data/inquiries.sqlite3 mein save honge. In files ko public na karein.
+Purane database ka backup lein. Agar purana articles.sqlite3 use karna ho
+to server band karke App_Data mein uski copy rakhein.
+Hosting mein DataFolder ko private persistent folder par set karein.
+SiteUrl mein apni final https domain set karein. Publish sirf Agency project karein.
+
+AUTOMATIC EMAIL
+Password ZIP mein nahi hai. SMTP server ke liye outbound access chahiye.
+Visual Studio mein Agency project par right click > Manage User Secrets.
+Gmail ke liye 2-Step Verification aur App Password enable karein.
+Secrets mein is format ko apni private value ke saath use karein
+{ "Mail:Password": "YOUR_GOOGLE_APP_PASSWORD" }
+Normal Gmail password mat lagayein. Production mein Mail__Password environment
+variable use karein. App restart karein. Purani pending inquiries bhi send
+ho sakti hain, is liye test records pehle review karein. Password ke baghair
+inquiry save hoti hai aur visitor ko email draft aur WhatsApp options milte hain.
+Services/MailQueue.cs mein dono email templates hain. Services/Storage.cs
+mein SQLite code hai. Program.cs mein validation aur APIs hain.
+
+
+COMMAND-LINE BUILD AND PUBLISH
+Run these from the folder containing ZenvioraSolutions.sln with the .NET 10 SDK.
+
+dotnet restore ZenvioraSolutions.sln
+dotnet run --project Agency/Agency.csproj
+dotnet build ZenvioraSolutions.sln -c Release
+dotnet publish Agency/Agency.csproj -c Release -p:UseAppHost=false -o ./publish
+
+The framework-dependent publish folder includes IIS web.config and Agency.dll.
+Use the existing site's publish target and a .NET 10 ASP.NET Core hosting
+runtime. This archive does not contain a publish profile or a repository
+workflow. If the host uses Web Deploy, select the existing site and use its
+publish profile. For an approved file upload workflow, upload the contents of
+the publish folder to the existing application's web root.
+
+Back up the current application and its private SQLite data before replacing
+published files. Retain the live DataFolder, BlogKey and Mail__Password
+configuration. Set SiteUrl to https://zenviorasolutions.tryasp.net through the
+host's configuration. On Linux, the publish folder can be smoke tested with
+dotnet Agency.dll after changing into that folder.

@@ -1,0 +1,9 @@
+@font-face{font-family:Inter;src:url(/inter.woff2);font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/plus-jakarta-sans.woff2);font-display:swap}
+section[id]{scroll-margin-top:75px}
+#brief{margin:auto;padding:26px;width:min(92%,440px);border-radius:20px;color:var(--brown)}
+#brief::backdrop{background:var(--tone-062319bb)}
+#brief textarea,#brief select{display:block;width:100%;margin:12px 0;border-radius:10px;padding:12px;border:1px solid var(--tone-bdd8d0)}
+#copy{padding:12px;background:var(--tone-875d39);color:white;border-radius:10px}
+#brief output{display:block;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

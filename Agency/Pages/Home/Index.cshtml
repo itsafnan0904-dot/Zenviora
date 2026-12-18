@@ -1,0 +1,153 @@
+@page "/"
+@{
+    ViewData["Title"] = "Aamir Arshad | Software Engineer & Founder of ZenvioraSolutions";
+    ViewData["Description"] = "Aamir Arshad builds business websites, custom CRM systems, SaaS platforms and AI assistants. Explore ZenvioraSolutions design concepts or get in touch.";
+    var concepts = new[]
+    {
+        new {
+            Category = "Custom CRM", Title = "Meridian deal pipeline", Image = "/image/CRM/crm1.webp",
+            Alt = "Meridian pipeline concept with discovery, proposal and negotiation stages",
+            Description = "When sales conversations live across inboxes, stalled deals are easy to miss. This pipeline concept groups opportunities by stage and gives each deal an owner and a next action.",
+            Href = "/crm#deal-pipeline"
+        },
+        new {
+            Category = "Multi-tenant SaaS", Title = "Alpine team workspaces", Image = "/image/SaaSDevelopment/saas-development1.webp",
+            Alt = "Alpine workspace concept showing three teams and their member counts",
+            Description = "Teams sharing a SaaS product need their own space and access rules. This concept shows separate workspaces, with invitations, roles and access scoped to each team.",
+            Href = "/saas-development#team-workspaces"
+        },
+        new {
+            Category = "AI assistance", Title = "Luma support handoff", Image = "/image/AIAgents/ai-agents4.webp",
+            Alt = "Luma support concept offering a human handoff after a payment failure",
+            Description = "A failed payment may need a person to resolve it. This concept routes the customer to billing with a ticket reference and a short summary so the next agent has context.",
+            Href = "/ai-agents#support-handoff"
+        }
+    };
+}
+@section Styles {
+    <link rel="stylesheet" href="/css/portfolio.css" asp-append-version="true">
+}
+@section Metadata {
+    <meta property="og:image" content="@(SiteUrls.Base(Request) + concepts[0].Image)">
+    <meta property="og:image:alt" content="@concepts[0].Alt">
+}
+<main id="home" class="portfolio">
+    <section class="portfolio-hero" aria-labelledby="portfolio-heading">
+        <div class="portfolio-wrap hero-grid">
+            <div>
+                <p class="portfolio-label hero-label">Aamir Arshad <span>Software engineer &amp; founder</span></p>
+                <h1 id="portfolio-heading">Custom software for <em>everyday work.</em></h1>
+                <p class="hero-intro">I build business websites, CRM systems, SaaS platforms and AI assistants through ZenvioraSolutions.</p>
+                <div class="portfolio-actions">
+                    <a class="portfolio-button" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
+                    <a class="portfolio-button secondary" href="/contact#inquiry">Get in touch <span class="portfolio-arrow" aria-hidden="true"></span></a>
+                </div>
+            </div>
+            <figure class="hero-preview">
+                <figcaption><span>Featured concept</span><span>CRM / Sales workflow</span></figcaption>
+                <a href="@concepts[0].Href">
+                    <img src="@concepts[0].Image" width="1040" height="605" alt="@concepts[0].Alt" fetchpriority="high">
+                    <span>@concepts[0].Title <span class="portfolio-arrow" aria-hidden="true"></span></span>
+                </a>
+            </figure>
+        </div>
+    </section>
+
+    <section id="work" class="portfolio-section portfolio-wrap" aria-labelledby="work-heading">
+        <div class="section-heading">
+            <h2 id="work-heading">Selected work</h2>
+            <p>Design concepts with sample data, showing how I approach sales, team access and support workflows.</p>
+        </div>
+        <div class="concept-grid">
+            @foreach (var concept in concepts)
+            {
+                <article class="concept-card">
+                    <img src="@concept.Image" width="1040" height="605" alt="@concept.Alt" loading="lazy" decoding="async">
+                    <div class="concept-body">
+                        <p class="portfolio-label">@concept.Category</p>
+                        <h3>@concept.Title</h3>
+                        <p>@concept.Description</p>
+                        <a href="@concept.Href" aria-label="Explore @concept.Title">Explore concept <span class="portfolio-arrow" aria-hidden="true"></span></a>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="services" class="portfolio-section services-band" aria-labelledby="services-heading">
+        <div class="portfolio-wrap">
+            <div class="section-heading">
+                <h2 id="services-heading">What I build</h2>
+                <p>Explore the services and find examples for the workflow you want to improve.</p>
+            </div>
+            <ul class="service-links">
+                @foreach (var service in SiteServices.All)
+                {
+                    <li><a href="/@service.Slug">@service.Name <span class="portfolio-arrow" aria-hidden="true"></span></a></li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section id="quality" class="portfolio-section portfolio-wrap founder-panel" aria-labelledby="founder-heading">
+        <div>
+            <p class="portfolio-label">About Aamir</p>
+            <h2 id="founder-heading">From the workflow to the first release.</h2>
+        </div>
+        <div>
+            <p>I work with business owners to understand how their teams handle inquiries, orders and follow-ups. We decide what to automate and where a person needs to make the call.</p>
+            <a class="portfolio-text-link" href="/about">More about Aamir <span class="portfolio-arrow" aria-hidden="true"></span></a>
+        </div>
+    </section>
+
+    <section id="blog" class="portfolio-section services-band" aria-labelledby="blog-heading">
+        <div class="portfolio-wrap">
+            <div class="section-heading">
+                <h2 id="blog-heading">From the blog</h2>
+                <a class="portfolio-text-link" href="/blog">All articles <span class="portfolio-arrow" aria-hidden="true"></span></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                @await Html.PartialAsync("_Cards", Store.Posts().Take(3))
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section portfolio-wrap portfolio-faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div id="faqList">
+            <details>
+                <summary>How much does a custom website or software project cost?</summary>
+                <p>The estimate depends on the screens, features and integrations you need. Share your priorities and budget so we can plan the first release.</p>
+            </details>
+            <details>
+                <summary>What is the typical development timeline?</summary>
+                <p>A landing page usually takes less time than a CRM with multiple user roles. We agree on milestones after reviewing the scope.</p>
+            </details>
+            <details>
+                <summary>Do you provide ongoing maintenance and support?</summary>
+                <p>We can include bug fixes, monitoring and maintenance in the project agreement.</p>
+            </details>
+            <details>
+                <summary>Can you build custom AI agents integrated with WhatsApp or our CRM?</summary>
+                <p>Yes. With the right account permissions, an agent can answer common questions, log inquiries and hand complex cases to your team.</p>
+            </details>
+            <details>
+                <summary>How do we communicate and track progress during development?</summary>
+                <p>We agree on a communication channel and a review schedule before development starts.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="portfolio-section services-band" aria-labelledby="contact-heading">
+        <div class="portfolio-wrap portfolio-end">
+            <div>
+                <h2 id="contact-heading">Have a project in mind?</h2>
+                <p>Tell me what you’d like to build and where you could use help.</p>
+            </div>
+            <div class="portfolio-actions">
+                <a class="portfolio-button" href="/contact#inquiry">Send an inquiry <span class="portfolio-arrow" aria-hidden="true"></span></a>
+                <a class="portfolio-button secondary" data-whatsapp-link href="https://wa.me/923236340250" target="_blank" rel="noopener noreferrer">WhatsApp <span class="portfolio-arrow" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </section>
+</main>

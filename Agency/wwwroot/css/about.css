@@ -1,0 +1,8 @@
+#company{padding-top:80px}
+#company h1{font:800 clamp(34px,4vw,54px)/1.15 "Plus Jakarta Sans";letter-spacing:-.045em;margin:14px 0 18px}
+#company .mast p{max-width:680px}
+#company .mast>div{padding-bottom:90px}
+#company #about{position:relative;margin-top:-42px;padding-top:0}
+#company #about .w-48{background:linear-gradient(135deg,var(--tone-281911),var(--tone-926741))}
+
+

@@ -1,0 +1,10 @@
+@model IEnumerable<Post>
+@foreach (var post in Model)
+{
+    <article class="story">
+        <a href="/blog/@post.Slug">
+            <b>@post.Category</b><h3>@post.Title</h3><p>@post.Summary</p>
+            <small><time datetime="@post.Date">@post.DisplayDate</time> · @post.Minutes min read <span>↗</span></small>
+        </a>
+    </article>
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 426">
+<style>
+svg{display:block;width:100%;--zs-shine:color-mix(in srgb,var(--zs-accent,#ed9e60) 70%,white);--zs-fabric:color-mix(in srgb,var(--zs-base,#51434a) 75%,white)}
+
+.type{animation:type 7s infinite;transform-origin:350px 202px}
+.send{animation:send 7s infinite;transform-origin:361px 258px}
+.reply{animation:reply 7s infinite;transform-origin:385px 70px}
+.arm{animation:tap .38s infinite alternate;transform-origin:205px 263px}
+@keyframes type{0%,8%{transform:scaleX(0)}51%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes send{53%,61%{transform:scale(1)}56%{transform:scale(.65);fill:#41a981}}
+@keyframes reply{0%,59%,100%{opacity:0;transform:translateY(25px) scale(.86)}67%{opacity:1;transform:translateY(-5px) scale(1.03)}72%,93%{opacity:1;transform:none}}
+@keyframes tap{to{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="shirt" x2="1" y2=".4"><stop stop-color="var(--zs-deep,#ad5a33)"/><stop offset="1" stop-color="var(--zs-shine,#ed9e60)"/></linearGradient>
+<linearGradient id="seat"><stop stop-color="var(--zs-base,#261a19)"/><stop offset="1" stop-color="var(--zs-fabric,#66504a)"/></linearGradient>
+<linearGradient id="wall" x2=".5" y2="1"><stop stop-color="var(--zs-rim,#ede0d1)"/><stop offset="1" stop-color="var(--zs-soft,#f9f2e7)"/></linearGradient>
+<filter id="shadow" x="-30%" y="-50%" width="170%" height="220%"><feDropShadow dy="7" stdDeviation="7" flood-color="var(--zs-base,#542f12)" flood-opacity=".2"/></filter>
+</defs>
+<path fill="url(#wall)" d="M60 325V204a182 182 0 0 1 364 0v121Z"/>
+<circle cx="137" cy="107" r="38" fill="var(--zs-soft,#fff8e9)"/><path d="M137 85v22l14 8" fill="none" stroke="var(--zs-deep,#976b43)" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="278" cy="401" rx="246" ry="13" fill="var(--zs-rim,#decaad)" opacity=".45"/>
+<path fill="#845438" d="M147 290h15l4 111h-10zm309 0h16l12 111h-10z"/>
+<path fill="#975e3f" d="M204 281h312v16H204z"/><path fill="#dfa977" d="M204 281h312v8H204z"/>
+<!-- Desk plant -->
+<path fill="none" stroke="#486052" stroke-width="4" d="M464 255q-13-42 17-72m-17 72q8-25-28-53"/>
+<path fill="#537164" d="M464 224q-4-56 34-58-5 44-34 58m-7 10q-41-6-39-42 33 7 39 42"/>
+<path fill="#90a180" d="M463 246q16-33 44-28-13 28-44 28"/>
+<path fill="var(--zs-accent,#c4784e)" d="M441 243h48l-7 38h-34Z"/>
+<!-- Seated figure -->
+<path fill="var(--zs-ink,#372c31)" d="M140 305q65-16 126-6 33 4 36 38l4 48h-35l-16-47-100 6z"/>
+<path fill="var(--zs-fabric,#51434a)" d="M135 314l101-5q27 1 29 24l12 59h-41l-15-44-86-2Z"/>
+<path fill="var(--zs-ink,#2b2022)" d="M234 384h43l28 10v9h-72zm46-5h29l28 12v8h-40Z"/>
+<path fill="#ecaa76" d="M161 169l8-40 49 21-10 45Z"/>
+<path fill="#cc815b" d="M177 143l40 4-5 31q-25 0-35-35"/>
+<path fill="#f2b381" d="M167 128q0-55 59-35l10 41 7 11-9 4q-1 34-38 16Z"/>
+<path fill="#302022" d="M173 153q-30-7-24-48-3-21 16-25 15-35 54-15 21-7 27 13 12 36-44 31l-6 27-11 1Z"/>
+<ellipse cx="184" cy="135" rx="11" ry="13" fill="#eaa375"/>
+<path d="M198 131l20-2m1-5h19v10a9 9 0 0 1-18 0Zm5 31q4 3 8 0" stroke="#442923" fill="none" stroke-width="2.5"/>
+<circle cx="229" cy="132" r="2.3"/>
+<path fill="url(#shirt)" d="M115 310q-15-107 25-133l20-14 49 15q27 12 25 53l-6 78Z"/>
+<path fill="var(--zs-deep,#914625)" d="M164 166l46 13-3 8-54-16Z"/>
+<!-- Screen -->
+<path fill="var(--zs-base,#392e30)" d="M295 165h122q8 0 6 9l-21 97H267l19-98q1-8 9-8"/>
+<g transform="translate(295 173) skewX(-12)">
+<rect width="121" height="90" rx="3" fill="var(--zs-soft,#fffaf4)"/>
+<text x="10" y="15" font-family="sans-serif" font-size="9" font-weight="bold">Get in touch</text>
+<path stroke="var(--zs-rim,#ebdfd2)" stroke-width="10" d="M10 27h100M10 44h100M10 60h100"/>
+<path class="type" style="transform-origin:14px 38px" stroke="var(--zs-deep,#986d4b)" stroke-width="3" d="M14 27h35M14 44h60M14 60h87"/>
+<rect class="send" style="transform-origin:93px 77px" x="76" y="70" width="34" height="13" rx="4" fill="var(--zs-deep,#ac6b3a)"/>
+<text x="83" y="79" font-size="8" font-family="sans-serif" fill="white">Send</text>
+</g>
+<path fill="#635758" d="M216 270h187l-8 11H223Z"/>
+<g class="arm">
+<path fill="#f3b885" d="M211 241l45 16 22-7 30 11-2 8-40-1-61 6z"/>
+<path fill="url(#shirt)" stroke="var(--zs-deep,#bf653d)" stroke-width="2" d="M173 201q32-26 40 40l45 13-5 23-63-3q-26-9-17-73"/>
+</g>
+<path d="M147 340v45m-57 14 57-14 60 14" stroke="var(--zs-base,#392d30)" fill="none" stroke-width="10"/>
+<path fill="url(#seat)" d="M53 244q-4-23 16-23h63q18 0 21 19l10 78h61q14 0 14 14t-14 13H87q-20 0-21-18Z"/>
+<circle cx="89" cy="399" r="9" fill="var(--zs-ink,#302323)"/><circle cx="209" cy="399" r="9" fill="var(--zs-ink,#302323)"/>
+<g class="reply" filter="url(#shadow)">
+<rect x="259" y="37" width="278" height="87" rx="18" fill="#fff"/>
+<rect x="274" y="55" width="49" height="49" rx="15" fill="var(--zs-accent,#965d36)"/>
+<g id="company-mark" transform="translate(274 55) scale(.765625)"><path fill="white" d="M10 11h44L43 22H10zM10 53l11-11h33v11zM10 39l14-14h16L26 39z"/><path fill="white" opacity=".6" d="M54 25 40 39H29l14-14z"/></g>
+<circle cx="319" cy="56" r="7" fill="#40aa80" stroke="white" stroke-width="2"/>
+<g font-family="Arial,sans-serif" fill="var(--zs-base,#33231b)"><text x="335" y="74" font-size="17" font-weight="bold">ZenvioraSolutions</text><text x="335" y="96" font-size="14">Let’s discuss your project!</text></g>
+</g></svg>

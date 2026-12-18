@@ -1,0 +1,30 @@
+@{
+    var path = (Context.Request.Path.Value ?? "/").TrimEnd('/').ToLowerInvariant();
+    var servicePage = SiteServices.All.Any(service => "/" + service.Slug == path);
+}
+<a class="skip-link" href="#content-start">Skip to content</a>
+<header id="navbar" class="site-header">
+    <div class="site-header-inner">
+        <a href="/#home" class="site-brand" aria-label="Zenviora Solutions home">
+            <img src="/image/Brand/zenviora-mark.png" asp-append-version="true" width="44" height="44" alt="">
+            <span>Zenviora Solutions</span>
+        </a>
+        <button id="mobileMenuBtn" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation">Menu</button>
+        <nav id="primaryNavigation" class="site-navigation" aria-label="Main">
+            <a href="/#work">Work</a>
+            <details class="site-services">
+                <summary aria-current="@(servicePage ? "page" : null)">Services</summary>
+                <ul>
+                    @foreach (var service in SiteServices.All)
+                    {
+                        var href = "/" + service.Slug;
+                        <li><a href="@href" aria-current="@(path == href ? "page" : null)">@service.Name</a></li>
+                    }
+                </ul>
+            </details>
+            <a href="/about" aria-current="@(path == "/about" ? "page" : null)">About</a>
+            <a href="/blog" aria-current="@(path == "/blog" || path.StartsWith("/blog/") ? "page" : null)">Blog</a>
+            <a href="/contact#inquiry" class="site-contact" aria-current="@(path == "/contact" ? "page" : null)">Contact</a>
+        </nav>
+    </div>
+</header>

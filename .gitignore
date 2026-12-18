@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+**/App_Data/
+*.user
+*.sqlite3*
+*.suo
+
+/publish/

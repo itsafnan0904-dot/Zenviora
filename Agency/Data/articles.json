@@ -1,0 +1,32 @@
+[
+  {
+    "title": "How AI Support Agents Reduce Customer Response Time",
+    "category": "AI Agents",
+    "slug": "ai-support-agents",
+    "summary": "A practical guide to integrating intelligent chatbots with WhatsApp and your CRM pipeline.",
+    "body": "A quick acknowledgment is useful only if the customer gets closer to an answer. Take a common WhatsApp message from an online store customer asking where their order is.\n## Start with one question\nReview a week of conversations. Group questions by the information needed to answer them. Delivery estimates, store hours and product availability each need a different source of truth.\n## Connect the agent to verified data\nFor order tracking, verify the customer before showing order details. Give the agent read-only access to the latest tracking event. If the carrier hasn’t provided a delivery date, the agent should say so instead of guessing.\n## Hand over the conversation\nWhen a shipment is late, create a CRM task with the order reference, the last tracking event and the customer’s question. Pass it to a staff member so the customer doesn’t have to repeat the story.\n## Measure the result\nCompare time to first useful answer, repeat contacts and resolution time before and after the pilot. Check a sample of responses manually each week.",
+    "seo": "",
+    "description": "",
+    "date": "2026-12-17"
+  },
+  {
+    "title": "Custom CRM vs Off-the-Shelf SaaS: Which Fits Your Business?",
+    "category": "Custom CRM",
+    "slug": "custom-crm-vs-saas",
+    "summary": "Compare long-term licensing costs, workflow flexibility, and data ownership before committing.",
+    "body": "Imagine a sales team that receives inquiries through a website and WhatsApp. Sales staff qualify each lead, send a quote and schedule a follow-up. A standard CRM can usually cover that workflow with a few custom fields.\n## Identify the expensive exception\nNow imagine that each quote requires live stock data and a special discount approval from a regional manager. Run that exact scenario in a trial account. Note where staff have to leave the CRM or enter information twice.\n## Compare costs over three years\nFor example, a subscription of $30 per user per month for ten people costs $10,800 over 36 months. Add setup, paid integrations and time spent on manual work. For a custom build, include development, hosting, maintenance, security updates and training. Use the same time period for both estimates.\n## Test the exit plan\nExport a sample customer record with notes, attachments and activity history. Confirm that your team can reuse the data if it changes providers.\n## Choose the smallest workable solution\nIf the trial handles everyday tasks, start with the subscription. If only approvals are difficult, price a small integration first. Consider custom development when a core workflow remains costly or unreliable after that test.",
+    "seo": "",
+    "description": "",
+    "date": "2026-12-17"
+  },
+  {
+    "title": "Key Steps to Launching a Multi-Tenant SaaS Platform",
+    "category": "Architecture",
+    "slug": "multi-tenant-saas",
+    "summary": "From database isolation to subscription billing—what to plan before writing line one.",
+    "body": "A multi-tenant product serves several organizations from one application. Before inviting your first paying customers, create two test organizations and walk through the same tasks in both.\n## Define a tenant\nDecide whether a subscription covers one workspace or several branches. Document who can invite people, change billing details and export records. A user may belong to multiple organizations with different roles.\n## Keep customer data separate\nCheck membership on the server for each request. Apply tenant boundaries to file storage, search results, background tasks and cached data as well as database queries. Include isolation checks in automated tests.\n## Plan for billing changes\nMap out trials, upgrades, cancellations and failed renewals. If a billing event arrives twice, process the change only once. Define what remains available when an account becomes read-only.\n## Rehearse onboarding and recovery\nAsk a pilot customer to create a workspace, invite a colleague and import sample data without guidance. Before launch, practice restoring one organization’s records and verify that other workspaces remain unchanged.",
+    "seo": "",
+    "description": "",
+    "date": "2026-12-17"
+  }
+]

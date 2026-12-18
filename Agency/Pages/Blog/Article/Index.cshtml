@@ -1,0 +1,33 @@
+@page "/blog/{slug}"
+@{
+    var post = Store.Posts().FirstOrDefault(x => x.Slug == RouteData.Values["slug"]?.ToString());
+    if (post == null) { Response.StatusCode = 404; return; }
+    ViewData["Title"] = string.IsNullOrWhiteSpace(post.Seo) ? post.Title + " | ZenvioraSolutions" : post.Seo + " | ZenvioraSolutions";
+    ViewData["Description"] = string.IsNullOrWhiteSpace(post.Description) ? post.Summary : post.Description;
+    ViewData["Article"] = true;
+    var schema = new Dictionary<string,object> {
+        ["@context"]="https://schema.org", ["@type"]="BlogPosting", ["headline"]=post.Title,
+        ["datePublished"]=post.Date, ["articleSection"]=post.Category, ["description"]=post.Summary,
+        ["publisher"]=new Dictionary<string,string>{{"@type","Organization"},{"name","ZenvioraSolutions"}},
+        ["author"]=new Dictionary<string,string>{{"@type","Person"},{"name","Aamir Arshad"}},
+        ["url"]=SiteUrls.Base(Request)+Request.Path
+    };
+}
+@section Metadata {
+    <script type="application/ld+json">@Html.Raw(JsonSerializer.Serialize(schema))</script>
+}
+<main id="journal">
+    <article class="reader">
+        <a href="/blog">← All articles</a>
+        <div class="topic">@post.Category</div>
+        <h1>@post.Title</h1>
+        <small>Aamir Arshad · <time datetime="@post.Date">@post.DisplayDate</time> · @post.Minutes min read</small>
+        <p class="lead">@post.Summary</p>
+        @foreach (var line in post.Body.Replace("\r","").Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (line.StartsWith("## ")) { <h2>@(line[3..])</h2> }
+            else { <p>@line</p> }
+        }
+        <a href="/contact">Discuss your project →</a>
+    </article>
+</main>

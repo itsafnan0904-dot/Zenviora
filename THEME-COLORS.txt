@@ -1,0 +1,62 @@
+ZenvioraSolutions | Theme comparison
+Ivory Orange  |  Cream #F5F2EB  |  Burnt orange #C2410C  |  White #FFFFFF  |  Ink #1C1917
+Open /?theme=ivory and use Themes in the lower left. The switcher is visible only in preview sessions.
+Edit the colors list at the top of Agency/wwwroot/palettes.js. The default key is ivory.
+Theme overrides are in Agency/wwwroot/palettes.css. The original Mocha palette follows below.
+
+
+  ember:['Charcoal Orange','#27272A','#EA580C','#FFF7ED','#18181B','#B94208'],
+  ocean:['Midnight Blue','#102442','#377DFF','#EEF5FF','#081529','#2156BE'],
+  jade:['Deep Emerald','#0C3231','#0DA581','#EAFAF4','#071F20','#05725B'],
+  violet:['Royal Violet','#25213D','#9263FF','#F6F2FF','#17142C','#683CC4'],
+  rose:['Burgundy Rose','#3B1D2D','#EC567C','#FFF1F5','#25111F','#B72E56'],
+  mocha:['Original Mocha','#1E140E','#A67C52','#FAF7F2','#1C1917','#875831']
+ 
+
+ZenvioraSolutions  |  SOFTWARE DEVELOPMENT AGENCY
+Mocha and cream responsive template
+
+MAIN COLORS
+#1E140E   Espresso       Header gradient start
+#382619   Dark walnut    Header gradient end
+#1E150E   Coffee         Home hero background start
+#39261A   Roasted brown  Home hero background end
+#705137   Warm brown     Hero highlight
+#A67C52   Caramel        ZS logo background and consultation button
+#FAF7F2   Cream          Page background
+#FFF9F1   Ivory          Hero text and gallery frame
+#1C1917   Charcoal       Main body text
+#FFFFFF   White          Card surfaces
+
+SERVICE PAGE COLORS
+#FAF6EF   Cream          Gallery background
+#DEC6A8   Sand           Gallery glow
+#291C13   Espresso       Section headings
+#97683E   Bronze         Italic heading accents
+#705E50   Taupe          Descriptions
+#302116   Dark brown     Project buttons
+#966538   Bronze         Hover state
+#E7DACF   Beige          Card dividers
+
+CONTACT AND EMAIL
+#13B960   WhatsApp button
+#078A48   WhatsApp hover
+#F6EFE6   Email background
+#28190F   Email header
+#895630   Email reply button
+
+FONTS AND TEMPLATE
+Inter for body text, Plus Jakarta Sans for headings, Georgia italic for emphasis.
+Local WOFF2 files live in Agency/wwwroot. Georgia uses a system serif fallback.
+Desktop uses a full navigation bar and alternating image and text columns.
+Mobile uses a menu drawer and stacked content. Short pages keep the footer at
+the bottom. The WhatsApp link stays at the lower right.
+Service pages have eight concepts, a three-second carousel, swipe and hover,
+an enlarged preview, and a contact link with the selected concept.
+
+EDITING GUIDE
+Agency/wwwroot/Colors/Theme.css    Main editable color palette
+Agency/wwwroot/css/                Page and component styles
+Agency/Pages/Shared/               Shared header, footer, layout and cards
+Agency/Services/MailQueue.cs       Email-specific colors and templates
+Images and SVG artwork have their own colors.

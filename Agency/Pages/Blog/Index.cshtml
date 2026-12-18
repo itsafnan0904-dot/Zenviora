@@ -1,0 +1,35 @@
+@page "/blog"
+@{
+    ViewData["Title"] = "Software Development Blog | ZenvioraSolutions";
+    ViewData["Description"] = "Practical guides on CRM, AI agents, SaaS architecture and web development for growing businesses.";
+}
+<main id="journal"><div class="mast"><div>
+<small>INSIGHTS &amp; ARTICLES</small>
+<h1>Our Blog</h1>
+<p>Practical guides to building software, automating work and choosing the right tools.</p>
+<button id="write">＋ New Article</button></div></div>
+<div class="shelf"><div class="filters"><input id="find" type="search" placeholder="Search articles…" aria-label="Search articles"><select id="topics" aria-label="Filter by category"><option value="">All categories</option></select></div>
+<div class="stories">@await Html.PartialAsync("_Cards", Store.Posts())</div><p id="empty" hidden>No matching articles. Try another keyword or category.</p></div>
+<dialog id="editor">
+<form id="post" method="post" action="/api/blog">
+<button type="button" id="dismiss" aria-label="Close editor">×</button>
+<h2>New article</h2><p>Drafts stay in this browser. Only the owner can publish.</p>
+<label>Category<input name="category" maxlength="50" required placeholder="Custom CRM" list="categories"></label><datalist id="categories"></datalist>
+<label>Article heading<input name="title" maxlength="140" required placeholder="Custom CRM vs Off-the-Shelf SaaS"></label>
+<label>Short summary<textarea rows="2" name="summary" maxlength="320" required placeholder="Shown on the article card"></textarea></label>
+<label>Article content<textarea name="body" rows="8" required maxlength="60000" placeholder="Start a paragraph on a new line. Use ## for a section heading."></textarea></label>
+<small id="estimate"></small>
+<label>Article URL slug<input name="slug" required maxlength="110" pattern="[a-z0-9]+(\x2D[a-z0-9]+)*" placeholder="custom-crm-vs-saas"></label>
+<label>SEO title (optional)<input name="seo" maxlength="100" placeholder="Defaults to the article heading"></label>
+<label>Meta description (optional)<textarea name="description" maxlength="200" placeholder="Defaults to the short summary"></textarea></label>
+<label>Owner key<input type="password" name="key" autocomplete="off" required placeholder="Required to publish"></label>
+<output role="status"></output>
+<div class="buttons"><button type="button" id="draft">Save Draft</button><button type="submit">Publish Article →</button></div>
+</form></dialog>
+</main>
+@section Metadata {
+<script type="application/ld+json">{"@@context":"https://schema.org","@@type":"Blog","url":"@(SiteUrls.Base(Request))/blog"}</script>
+}
+@section Scripts {
+    <script src="/js/journal.js"></script>
+}

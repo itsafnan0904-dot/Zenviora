@@ -1,0 +1,67 @@
+@page "/web-development"
+@{
+    ViewData["Title"] = "Web Development Services | ZenvioraSolutions";
+    ViewData["Description"] = "Explore responsive website concepts for stores, hotels, restaurants and businesses. Plan a custom website with ZenvioraSolutions.";
+}
+@section Styles {
+    <link rel="stylesheet" href="/css/web.css">
+}
+<main id="web">
+<section class="exhibit">
+<div class="overline">Design studio　 /　 01</div>
+<h1>Web <em>Development</em></h1>
+<p>Need more inquiries, bookings or online orders? Open a design to see how it could work for your business.</p>
+<div class="orbit" aria-label="Website concept carousel"></div>
+<div class="guide" aria-hidden="true"><svg viewBox="0 0 140 110">
+<ellipse cx="65" cy="104" rx="43" ry="4" fill="#48271522"/>
+<path fill="#443128" d="M27 101Q28 61 54 60H70Q97 62 99 101Z"/>
+<rect x="52" y="46" width="20" height="24" rx="10" fill="#d28b57"/>
+<rect x="38" y="12" width="48" height="46" rx="21" fill="#f4b781"/>
+<path fill="#31211a" d="M39 40Q25 15 46 8Q74 -6 89 14Q88 27 52 21L44 40Z"/>
+<g fill="#382319"><circle cx="59" cy="34" r="2"/><circle cx="76" cy="34" r="2"/></g>
+<path d="M62 45Q68 51 74 44" stroke="#673924" stroke-width="2" fill="none"/>
+<g class="arm"><path d="M84 74Q107 88 114 45" stroke="#986239" stroke-width="17" fill="none" stroke-linecap="round"/>
+<path fill="#f4b781" d="M106 44L99 31Q100 25 108 32L110 12Q114 6 117 13L117 25Q135 26 122 46Z"/>
+<circle cx="114" cy="12" r="10" stroke="#aa7042" fill="none"/></g></svg></div>
+<div class="spinbar"><button data-step="-1" aria-label="Previous design">←</button><div id="caption" aria-live="polite"></div><button data-step="1" aria-label="Next design">→</button><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+</section>
+
+<section class="offer">
+<div><small>WHAT WE BUILD</small><h2>What should your<br>website <em>do?</em></h2><a class="project" href="/contact?service=web#inquiry">Plan my website ↗</a></div>
+<div>
+
+<details open><summary>01　 Business websites</summary><p>Introduce your services, answer common questions and route quote requests to your team. We can connect forms to your CRM so every inquiry has an owner.</p></details>
+
+<details><summary>02　 Online stores</summary><p>Build a product catalogue with filters, product variants, a cart and checkout. Choose Shopify, WooCommerce or a custom build based on how you manage stock and delivery.</p></details>
+
+<details><summary>03　 Booking websites</summary><p>Let guests check availability and request a room, table or appointment. Connect calendars and confirmation emails to your booking workflow.</p></details>
+
+<details><summary>04　 Landing pages &amp; web apps</summary><p>Launch a campaign with a clear signup flow or build a customer portal with secure accounts, dashboards and integrations.</p></details>
+</div></section>
+
+<section class="offer story"><div><small>01　 /　 Business websites</small><h2>Turn a visit into <em>an inquiry.</em></h2><p>A visitor looking for an interior designer wants to see rooms like theirs. We organise your work by project type, pair each example with the relevant service and put a consultation request within reach.</p><p>A short form can collect budget, location and timeline, then send those details straight to your CRM.</p><button class="look" data-look="1">View Forma　↗</button></div><div class="webScene"></div></section>
+<section class="offer story"><div><small>02　 /　 Online stores</small><h2>From first look to <em>checkout.</em></h2><p>For a footwear store, we make it easy to filter by size, compare colours and see what’s in stock before adding a pair to the bag.</p><p>We connect payments, delivery rates and order emails. Your team can manage products and stock from one place.</p><button class="look" data-look="2">Explore Pace　↗</button></div><div class="webScene"></div></section>
+<section class="offer story"><div><small>03　 /　 Reservations</small><h2>Make booking <em>simple.</em></h2><p>Guests can browse a villa, choose dates and see the full cost of their stay on a phone. An availability calendar helps them find another date if their first choice is taken.</p><p>We can sync reservations with your calendar, collect deposits and send guests arrival instructions.</p><button class="look" data-look="3">Tour Casa Sol　↗</button></div><div class="webScene"></div></section>
+<section class="offer story"><div><small>04　 /　 Product launches</small><h2>Show what makes it <em>different.</em></h2><p>A launch page can let shoppers compare two headphone models, check battery life and choose the right fit before they preorder.</p><p>We build search-friendly product pages, optimise image sizes for mobile and track which campaigns lead to signups or sales.</p><button class="look" data-look="4">Discover Mono　↗</button></div><div class="webScene"></div></section>
+<section class="collection"><small>DESIGN GALLERY</small><h2>Find your <em>style.</em></h2><p class="hint">Choose a design to include it in your inquiry. We’ll adapt the layout, content and features to your brand.</p>
+<div class="ribbon"></div><div class="ribbon reverse"></div>
+</section>
+
+<section class="offer"><div><small>Development &amp; delivery</small><h2>How we build <em>your website.</em></h2></div><div>
+
+<details open><summary>01　 Discovery &amp; content</summary><p>We map your audience, pages and the actions visitors should take. Together we agree on content, features, cost and a launch plan.</p></details>
+
+<details><summary>02　 Interactive design</summary><p>Try the main journey on desktop and mobile before coding starts. We refine navigation, typography and motion using your feedback.</p></details>
+
+<details><summary>03　 Development &amp; testing</summary><p>We connect forms and business tools, check keyboard navigation, test different screen sizes and review page speed, titles and descriptions.</p></details>
+
+<details><summary>04　 Launch &amp; handover</summary><p>We configure your domain and HTTPS, check indexing and test real customer journeys. We show you how to update content and plan backups and ongoing support.</p></details></div></section>
+
+<section class="offer ending"><div><small>FROM BRIEF TO LAUNCH</small><h2>Let’s plan your <em>site.</em></h2></div><div><p>Share your goals and a concept you like. We’ll map the pages, design a responsive prototype and agree on features before development. Before launch, we test mobile layouts, forms, loading speed and search metadata.</p><a class="project" href="/contact?service=web#inquiry">Get a free consultation ↗</a></div></section>
+
+<dialog id="viewer"><div class="viewhead"><strong></strong><button id="exitView" aria-label="Close preview">×</button></div><div id="large"></div><div id="choices" aria-label="Choose a design"></div><p></p><div class="viewhead"><button data-step="-1" aria-label="Previous preview">←</button><button data-step="1" aria-label="Next preview">→</button><a class="project">Plan a similar site ↗</a></div></dialog>
+</main>
+
+@section Scripts {
+    <script src="/js/web.js"></script>
+}

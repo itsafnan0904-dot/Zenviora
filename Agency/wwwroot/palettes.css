@@ -1,0 +1,137 @@
+html[data-palette] :is(#navbar,footer) [data-brand-initials]{background:var(--zs-accent);border-radius:24%;flex:none;box-shadow:0 5px 16px #0002;overflow:hidden}
+html[data-palette]:not([data-palette=mocha]){
+ --zs-edge:color-mix(in srgb,var(--zs-accent) 19%,#e8e9ec);
+ --zs-glow:color-mix(in srgb,var(--zs-accent) 43%,var(--zs-base));
+ --zs-page:color-mix(in srgb,var(--zs-soft) 36%,white);
+ --zs-hero:radial-gradient(ellipse at 0 0,var(--zs-glow),transparent 46%),radial-gradient(ellipse at 97% 99%,var(--zs-glow),transparent 43%),var(--zs-base);
+ & body,& .bg-canvas{background:var(--zs-page);color:var(--zs-ink)}
+ & #navbar,& #mobileDrawer{background:var(--zs-base)}
+ & .coffee,& .mast,& #home .bg-forest{background:var(--zs-hero);color:white}
+ & .pitch p,& .mast p,& footer [class*="text-mint"]{color:#ffffffce}
+ & footer.bg-forest-dark,& #about .bg-forest-dark\/60{background:var(--zs-ink)}
+ & #contact .tag:before,& #dots [aria-pressed=true]:after{background:var(--zs-accent);box-shadow:none}
+ & #navbar nav a[aria-current],& #navbar #servicesMenuBtn[aria-current],& #navbar nav>a:hover,& #navbar #servicesMenuBtn:hover{background:var(--zs-deep);border-color:var(--zs-accent);color:white}
+ & #servicesGrid button,& .tools{background:linear-gradient(#ffffffc9,var(--zs-soft));border-color:var(--zs-edge)}
+ & #servicesGrid i,& .bg-mint,& .story b,& #journal .topic,& #write,& #inquiry output:not(:empty){background:var(--zs-soft);color:var(--zs-deep)}
+ & #servicesGrid span,& #contact :is(em,.tag,a),& #web :is(em,small,.overline,.look),& .text-emeraldAction,& .reader a,& .story small span,& #journal .filters button{color:var(--zs-deep)}
+ & #servicesGrid button:hover i,& #servicesGrid button:focus-visible i,& .buttons button,& #inquiry button,& #web .project,& #web .spinbar button:hover,& #web .viewhead button:hover{background:var(--zs-deep);color:white}
+ & #web .look,& .story:hover,& #inquiry :focus,& #choices button[aria-pressed=true]{border-color:var(--zs-accent)}
+ & .text-forest,& #contact :is(h1,h2),& #web,& #viewer,& .reader,& #journal .story{color:var(--zs-ink)}
+ & #contact p,& #web p,& .reader p,& .story p{color:#52525b}
+ & .exhibit,& .collection{background:radial-gradient(ellipse at 50% 84%,var(--zs-edge),transparent 57%),var(--zs-soft)}
+ & #web :is(.webScene),& #company #about .w-48{background:linear-gradient(140deg,var(--zs-base),var(--zs-glow))}
+ & #web .story:nth-child(odd) .webScene{background:linear-gradient(140deg,var(--zs-soft),var(--zs-edge))}
+ & #web :is(#viewer,.spinbar button:not(:hover)),& #inquiry :is(input,select,textarea){background:var(--zs-page);color:var(--zs-ink)}
+ & .mast small,& footer :is(a,button):hover{color:color-mix(in srgb,var(--zs-accent) 65%,white)}
+ & #navbar button.bg-emeraldAction:hover,& #inquiry button:hover,& #web .project:hover{background:var(--zs-deep);box-shadow:0 4px var(--zs-edge)}
+ & .story,& .filters,& #inquiry,& #web .orbit button,& .bg-white.border{border-color:var(--zs-edge)}
+}
+#zsThemes{position:fixed;left:14px;bottom:calc(17px + env(safe-area-inset-bottom));z-index:48;font:600 13px Inter;color:#232326}
+#zsThemes button{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px}
+#zsThemes i{display:block;background:var(--zs-accent);width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px #0001}
+#zsThemes #zsToggle,#zsOptions{background:white;border:1px solid #0002;box-shadow:0 6px 22px #0002}
+#zsOptions{position:absolute;bottom:54px;width:225px;border-radius:18px;padding:10px;max-height:70dvh;overflow:auto}
+#zsOptions strong{display:block;padding:10px 14px}
+#zsOptions button{width:100%}
+#zsOptions button:hover,#zsOptions button[aria-pressed=true]{background:var(--zs-soft)}
+#zsOptions button[aria-pressed=true]:after{content:'✓';margin-left:auto;color:var(--zs-deep)}
+
+
+html[data-palette]:not([data-palette=mocha]){
+ & .pitch .accent-line{color:color-mix(in srgb,var(--zs-accent) 38%,white)}
+ & #servicesGrid button{background:linear-gradient(110deg,var(--zs-soft),white 75%)}
+ & #servicesGrid i,& #quality .w-10.bg-mint{background:color-mix(in srgb,var(--zs-accent) 14%,white);color:var(--zs-deep)}
+ & #servicesGrid button:hover i{background:var(--zs-deep);color:white}
+ & .showcase{border-color:color-mix(in srgb,var(--zs-accent) 40%,transparent)}
+ & #web .story:nth-child(odd) .webScene{background:linear-gradient(135deg,var(--zs-soft),var(--zs-edge))}
+ & footer.bg-forest-dark{background:linear-gradient(115deg,var(--zs-base),var(--zs-ink));border-top:2px solid var(--zs-glow)}
+}
+
+html[data-palette]{
+ --zs-rim:color-mix(in srgb,var(--zs-accent) 36%,white);
+ --zs-layers:0 4px 0 var(--zs-rim),0 8px 0 var(--zs-deep),0 20px 28px -8px color-mix(in srgb,var(--zs-deep) 26%,transparent);
+ & :is(#quality .p-5.rounded-2xl,#quality .bg-forest.rounded-2xl,.steps .grid>.rounded-2xl,#blog article,#about>.rounded-2xl,#about .w-48,#journal .story,#web .story):is(:hover,:focus-within,:active){
+  border-color:var(--zs-accent);box-shadow:var(--zs-layers)
+ }
+ & :is(#quality .p-5.rounded-2xl,.steps .grid>.rounded-2xl,#blog article,#about>.rounded-2xl,#journal .story):is(:hover,:focus-within,:active){
+  background:linear-gradient(125deg,white 30%,color-mix(in srgb,var(--zs-accent) 12%,white))
+ }
+ & #inquiry button:hover,& #write:hover,& .buttons button:hover,& #web .project:hover{box-shadow:var(--zs-layers)}
+ & #web .ribbon button:hover{box-shadow:0 0 0 3px var(--zs-accent)}
+ & #web #choices button:hover{border-color:var(--zs-accent)}
+ & #megaMenuGrid button:is(:hover,:focus-visible,:active){
+  background:var(--zs-soft);box-shadow:inset 3px 0 var(--zs-accent)
+ }
+ & #megaMenuGrid button:is(:hover,:focus-visible,:active)>div:first-child{background:var(--zs-deep);color:white}
+ & #megaMenuGrid button:is(:hover,:focus-visible,:active) .font-heading{color:var(--zs-deep)}
+ & #mobileServicesList button:is(:hover,:focus-visible,:active){background:var(--zs-deep);color:white;box-shadow:inset 3px 0 var(--zs-rim);padding-inline:10px;border-radius:6px}
+ & #inquiry :is(input,textarea,select):focus{border-color:var(--zs-accent);outline-color:color-mix(in srgb,var(--zs-accent) 20%,transparent)}
+ & #inquiry :is(input,textarea,select):not(:focus){border-color:var(--zs-edge,var(--zs-rim))}
+ & #inquiry{border-color:var(--zs-edge,var(--zs-rim));box-shadow:0 18px 45px color-mix(in srgb,var(--zs-deep) 8%,transparent)}
+}
+
+/* Shared navigation, service choices and actions */
+html[data-palette]:root {
+ & #navbar nav>a,& #navbar #servicesMenuBtn,& #mobileDrawer>a {
+   color:white;background:#ffffff09;border-color:#ffffff30;box-shadow:none
+ }
+ & #navbar :is(nav>a,#servicesMenuBtn,#mobileDrawer>a,#mobileServicesList button,#megaMenuGrid button,#mobileMenuBtn):is([aria-current],:hover,:focus-visible,:active),
+ & #navbar .services-dropdown:hover #servicesMenuBtn,
+ & :is(.bg-emeraldAction,#about a.bg-forest,#web .project,#write,#inquiry button,.buttons button,#navbar button.bg-emeraldAction),
+ & :is(#about a.rounded-xl,#web .spinbar button,#web .viewhead button,#journal .filters button,footer a.rounded-lg):is(:hover,:focus-visible,:active){
+   background:var(--zs-deep);border-color:var(--zs-accent);color:white
+ }
+ & #navbar #megaMenuGrid button:is([aria-current],:hover,:focus-visible,:active) :is(p,div:first-child),
+ & #servicesGrid button:is(:hover,:focus-visible,:active) i{color:white}
+ & #navbar #megaMenuGrid button:is([aria-current],:hover,:focus-visible,:active)>div:first-child,
+ & #servicesGrid button:is(:hover,:focus-visible,:active) i{background:var(--zs-deep)}
+ & #navbar #mobileServicesList{border-color:var(--zs-accent)}
+ & #mobileServicesList button{padding-inline:10px;border-radius:6px}
+ & :is(#about a.rounded-xl,#web .spinbar button,#web .viewhead button):not(:hover,:focus-visible,.bg-forest){border-color:var(--zs-rim);background:var(--zs-soft);color:var(--zs-deep)}
+ & :is(#navbar button.bg-emeraldAction,.bg-emeraldAction,#about a.bg-forest,#web .project,#write,#inquiry button,.buttons button):is(:hover,:focus-visible){
+   background:color-mix(in srgb,var(--zs-deep) 82%,var(--zs-ink));color:white
+ }
+ & #web .look:is(:hover,:focus-visible),& #faqList button:is(:hover,:focus-visible) span,& #navbar .services-dropdown button:not(#servicesMenuBtn,#megaMenuGrid button){color:var(--zs-deep)}
+ & #web .webScene button{background:var(--zs-soft)}
+ & :is(a,button):focus-visible{outline:3px solid var(--zs-accent);outline-offset:3px}
+}
+
+html[data-palette] #servicesGrid button:is(:hover,:focus-visible,:active){
+ box-shadow:var(--zs-layers);
+ border-color:var(--zs-edge,#dfd4c9);
+}
+html[data-palette=mocha] #servicesGrid button{background:linear-gradient(#fffaf3a8,#fffcf8ed)}
+
+html[data-palette=ivory]:root {
+ --zs-page:white;
+ --zs-edge:#e6dfd5;
+ --zs-glow:#42342b;
+ & #navbar,& #navbar.nav-scrolled,& #mobileDrawer{background:white;color:var(--zs-ink);border-color:var(--zs-edge);box-shadow:0 2px 12px #1c191709}
+ & #navbar [data-brand-name],& #navbar #mobileMenuBtn,& #mobileDrawer p{color:var(--zs-ink)}
+ & #navbar [data-brand-initials],& footer [data-brand-initials]{border-radius:50%;background:var(--zs-accent);box-shadow:none}
+ & #navbar :is(nav>a,#servicesMenuBtn,#mobileDrawer>a,#mobileServicesList button){
+    background:transparent;color:var(--zs-ink);border-color:transparent;border-radius:0;box-shadow:none
+ }
+ & #navbar :is(nav>a,#servicesMenuBtn,#mobileDrawer>a,#mobileServicesList button):is([aria-current],:hover,:focus-visible,:active),
+ & #navbar .services-dropdown:hover #servicesMenuBtn{
+    background:transparent;color:var(--zs-accent);border-color:transparent;box-shadow:inset 0 -2px var(--zs-accent)
+ }
+ & #navbar #mobileMenuBtn:hover{background:var(--zs-soft);color:var(--zs-accent)}
+ & .coffee,& .mast{background:linear-gradient(var(--zs-soft),white);color:var(--zs-ink)}
+ & .coffee .pitch :is(h1,.accent-line),& .mast h1{color:var(--zs-ink)}
+ & .coffee .pitch p,& .mast p{color:#46413c}
+ & .mast small{color:var(--zs-accent)}
+ & #servicesGrid button,& .tools{background:white;border-color:var(--zs-edge);box-shadow:0 2px 5px #1c191705;border-radius:9px}
+ & #servicesGrid button{padding:10px 15px;gap:10px;font-size:clamp(15px,1.25vw,18px)}
+ & #servicesGrid button:not(:hover,:focus-visible,:active) i{background:transparent;color:var(--zs-accent)}
+ & #servicesGrid i{padding:6px}
+ & #servicesGrid button:is(:hover,:focus-visible,:active){box-shadow:var(--zs-layers)}
+ & #servicesGrid span{display:none}
+ & .tools{border-inline:0;border-radius:0}
+ & #web .story .webScene{background:linear-gradient(140deg,var(--zs-soft),var(--zs-edge))}
+}
+html[data-palette=ivory] .coffee .showcase{color:white;box-shadow:0 12px 32px #1c19171f;border-color:var(--zs-edge)}
+
+#navbar :is(nav>a,#servicesMenuBtn,#mobileDrawer>a){font-weight:500}
+#quality > .max-w-7xl{display:grid;grid-template-columns:minmax(0,1fr)}
+#quality > .max-w-7xl > div{grid-column:1/-1;width:100%;min-width:0}
